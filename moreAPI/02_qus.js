@@ -10,13 +10,13 @@ const orderBy = function (items, selectValue, direction) {
 };
 
 describe("order by", () => {
-    it("group by mode 2", () => {
+    it("order by desc", () => {
         assert.deepEqual(
             orderBy(["ant", "elephant", "cat"], (word) => word.length, "desc"),
             ["elephant", "ant", "cat"],
         );
     });
-    it("group by mode 2", () => {
+    it("order by asc", () => {
         assert.deepEqual(
             orderBy(["ant", "elephant", "cat"], (word) => word.length, "asc"),
             ["ant", "cat", "elephant"],

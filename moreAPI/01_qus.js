@@ -37,4 +37,14 @@ describe("partition by", () => {
             [[1, 3], [2, 4], [5, 7], [8]],
         );
     });
+    it("group by mode 3", () => {
+        assert.deepEqual(
+            partitionBy([6, 3, 9, 7, 4, 11, 8], (n) => n % 3),
+            [
+                [6, 3, 9],
+                [7, 4],
+                [11, 8],
+            ],
+        );
+    });
 });

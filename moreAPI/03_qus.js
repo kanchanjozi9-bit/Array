@@ -3,9 +3,7 @@ const { describe, it } = require("node:test");
 // Return items from the first array whose values are absent from the second.
 
 const difference = function (items, excludedItems) {
-    return items.filter((v) => {
-        if (!excludedItems.includes(v)) return v;
-    });
+    return items.filter((v) => !excludedItems.some((i) => v === i));
 };
 
 describe("difference", () => {

@@ -2,17 +2,15 @@ const assert = require("node:assert");
 const { describe, it } = require("node:test");
 // Return items from the first array whose values are absent from the second.
 
-const difference = function (items, excludedItems) {
-    return items.filter((v) => {
-        if (!excludedItems.includes(v)) return v;
-    });
+const intersection = function (firstItems, secondItems) {
+    return secondItems.filter((v) => firstItems.some((i) => v === i)).reverse();
 };
 
-describe("difference", () => {
-    it("difference", () => {
-        assert.deepEqual(difference([3, 1, 2, 1], [2, 3]), [1, 1]);
+describe("intersection", () => {
+    it("intersection", () => {
+        assert.deepEqual(intersection([3, 1, 3, 2], [2, 3, 4]), [3, 2]);
     });
-    it("difference", () => {
-        assert.deepEqual(difference([3, 1, 2, 1], [2, 1]), [3]);
+    it("intersection", () => {
+        assert.deepEqual(intersection([3, 1, 2, 1, 4], [2, 1, 5]), [1, 2]);
     });
 });

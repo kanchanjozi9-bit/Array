@@ -13,4 +13,7 @@ describe("difference", () => {
     it("difference", () => {
         assert.deepEqual(difference([3, 1, 2, 1], [2, 1]), [3]);
     });
+    it("difference", () => {
+        assert.deepEqual(difference([1, 1, 1, 1], [1]), []);
+    });
 });

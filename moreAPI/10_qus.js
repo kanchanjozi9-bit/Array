@@ -8,9 +8,9 @@ const { describe, it } = require("node:test");
 const takeWhile = function (items, predicate) {
     const arr = [];
 
-    for (let i = 0; i < items.length; i++) {
-        if (!predicate(items[i])) return arr;
-        arr.push(items[i]);
+    for (const value of items) {
+        if (!predicate(value)) return arr;
+        arr.push(value);
     }
 
     return arr;

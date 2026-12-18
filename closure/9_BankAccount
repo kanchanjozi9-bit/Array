@@ -1,0 +1,26 @@
+const bankAccount = function () {
+    const sufficientfunds = 100;
+    let balance = 0;
+    return {
+        deposit: function (amount) {
+            balance += amount;
+            return `added ${amount}`;
+        },
+        withdraw: function (amount) {
+            if (balance < sufficientfunds) return "insufficient fund";
+            balance -= amount;
+            return `withdraw ${amount}`;
+        },
+        getBalance: function () {
+            return balance;
+        },
+    };
+};
+
+const sbi = bankAccount();
+
+console.log(sbi.deposit(100));
+console.log(sbi.getBalance());
+
+console.log(sbi.withdraw(100));
+console.log(sbi.withdraw(100));
